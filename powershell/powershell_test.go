@@ -8,6 +8,7 @@ package powershell_test
 
 import (
 	"os"
+	"slices"
 	"strings"
 	"testing"
 
@@ -29,5 +30,13 @@ func TestSimple(t *testing.T) {
 		if got, want := stdout, "circleci"; got != want {
 			t.Errorf("got %v, want %v", got, want)
 		}
+	}
+}
+
+func TestArgv(t *testing.T) {
+	argv := powershell.New().Argv("Get-Date")
+	want := []string{"-NoProfile", "-NonInteractive", "-Command", "Get-Date"}
+	if len(argv) != 5 || !slices.Equal(argv[1:], want) || !strings.Contains(strings.ToLower(argv[0]), "powershell") {
+		t.Errorf("got %q", argv)
 	}
 }
