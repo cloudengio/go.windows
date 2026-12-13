@@ -53,3 +53,14 @@ func (p *T) KillByPath(ctx context.Context, binaryPath string) (stdOut string, s
 	stdOut, stdErr = stdout.String(), stderr.String()
 	return
 }
+
+// Argv returns the command line that runs script with this PowerShell. It
+// makes T usable as a cloudeng.io/cmdutil/cmdrunner.Shell without this package
+// importing that one.
+func (p *T) Argv(script string) []string {
+	ps := p.ps
+	if ps == "" {
+		ps = "powershell.exe"
+	}
+	return []string{ps, "-NoProfile", "-NonInteractive", "-Command", script}
+}
